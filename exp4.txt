@@ -1,0 +1,149 @@
+# EXPERIMENT 4
+## To Construct a Wireless LAN and Make the PCs Communicate Wirelessly
+
+### AIM
+To create and configure a Wireless Local Area Network (WLAN) using a wireless router and laptops in Cisco Packet Tracer and verify communication between the wireless devices.
+
+### REQUIREMENTS
+1. Cisco Packet Tracer
+2. 1 WRT300N Wireless Router
+3. 2 Laptop-PT devices
+4. WPC300N wireless modules
+
+### STEP 1: CREATE THE TOPOLOGY
+
+1. Open Cisco Packet Tracer and create a new workspace.
+2. From Network Devices → Wireless Devices, place a WRT300N Wireless Router.
+3. From End Devices, place two Laptop-PT devices.
+4. Name them Laptop0 and Laptop1.
+
+### STEP 2: CONFIGURE THE WIRELESS ADAPTER
+
+For Laptop0:
+
+1. Open Laptop0.
+2. Select the Physical tab.
+3. Switch the laptop OFF.
+4. Install the WPC300N wireless module if it is not already installed.
+5. Switch the laptop ON again.
+
+Repeat the same procedure for Laptop1.
+
+### STEP 3: CONNECT LAPTOP0 TO THE WIRELESS NETWORK
+
+1. Open Laptop0.
+2. Go to Desktop → PC Wireless.
+3. Select the available wireless network.
+4. In this experiment, the network appears as Default.
+5. Click Connect.
+
+### STEP 4: CONNECT LAPTOP1 TO THE WIRELESS NETWORK
+
+1. Open Laptop1.
+2. Go to Desktop → PC Wireless.
+3. Select the available wireless network (Default).
+4. Click Connect.
+
+The dotted wireless connection lines should appear between the laptops and WRT300N.
+
+### STEP 5: CHECK THE IP ADDRESS OF LAPTOP0
+
+1. Open Laptop0.
+2. Go to Desktop → Command Prompt.
+3. Enter:
+
+```bash
+ipconfig
+```
+
+Expected output:
+
+- IP Address: 192.168.0.100
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 192.168.0.1
+
+### STEP 6: CHECK THE IP ADDRESS OF LAPTOP1
+
+1. Open Laptop1.
+2. Go to Desktop → Command Prompt.
+3. Enter:
+
+```bash
+ipconfig
+```
+
+Expected output:
+
+- IP Address: 192.168.0.101
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 192.168.0.1
+
+The IP addresses are automatically assigned by the DHCP service of the WRT300N.
+
+### STEP 7: VERIFY COMMUNICATION USING PING
+
+On Laptop0, open Desktop → Command Prompt.
+
+Enter:
+
+```bash
+ping 192.168.0.101
+```
+
+This tests communication from Laptop0 to Laptop1.
+
+Expected Result:
+
+Successful Reply from 192.168.0.101 messages confirm connectivity between the two laptops.
+
+### STEP 8: RUN THE SIMULATION
+
+1. Click Simulation at the bottom-right corner of Packet Tracer.
+2. Select Add Simple PDU (envelope icon).
+3. Click Laptop0 as the source and Laptop1 as the destination.
+4. Use Capture/Forward to observe communication one event at a time.
+
+The packet movement is:
+
+Laptop0 → WRT300N → Laptop1
+
+The ICMP Echo Reply travels:
+
+Laptop1 → WRT300N → Laptop0
+
+### STEP 9: OBSERVE THE SIMULATION
+
+1. Click individual events in the Event List.
+2. Select OSI Model to examine how the frame is processed.
+
+During the simulation, Packet Tracer may display:
+
+"The port Wireless is sending another frame at this time. The device buffers the frame to be sent later."
+
+This means the wireless interface is temporarily busy, so the frame is placed in a buffer instead of being discarded.
+
+In the subsequent event, Packet Tracer may display:
+
+"The device takes out this frame from the buffer and sends it."
+
+This shows that once the wireless interface becomes available, the buffered frame is transmitted.
+
+### STEP 10: VERIFY THE PDU STATUS
+
+Check the PDU status.
+
+Expected output:
+
+Last Status: Successful
+
+### OBSERVATION
+
+| Device | IPv4 Address | Subnet Mask | Default Gateway |
+|---|---|---|---|
+| Laptop0 | 192.168.0.100 | 255.255.255.0 | 192.168.0.1 |
+| Laptop1 | 192.168.0.101 | 255.255.255.0 | 192.168.0.1 |
+| WRT300N | 192.168.0.1 | 255.255.255.0 | — |
+
+### RESULT
+
+Successfully created and configured a Wireless LAN using a WRT300N wireless router and two laptops. Verified wireless communication using the ping command and Simulation mode.
