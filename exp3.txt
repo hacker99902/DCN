@@ -1,0 +1,260 @@
+# EXPERIMENT 3
+## To Construct Inter-VLAN and Make the PCs Communicate Among VLANs
+
+### AIM
+To create two VLANs in a switched LAN and establish communication between the VLANs using Router-on-a-Stick in Cisco Packet Tracer.
+
+### DEVICES REQUIRED
+- 4 PCs (PC0, PC1, PC2, PC3)
+- 1 Cisco 2960 Switch
+- 1 Cisco 2911 Router
+- 5 Copper Straight-Through Cables
+
+### STEP 1: CREATE THE TOPOLOGY
+
+1. Open Cisco Packet Tracer.
+2. Place 4 PCs (PC0, PC1, PC2, PC3).
+3. Place one Cisco 2960-24TT Switch.
+4. Place one Cisco 2911 Router.
+5. Select Copper Straight-Through cable.
+
+Connect the PCs to the switch:
+
+- PC0 FastEthernet0 → Switch Fa0/1
+- PC1 FastEthernet0 → Switch Fa0/2
+- PC2 FastEthernet0 → Switch Fa0/3
+- PC3 FastEthernet0 → Switch Fa0/4
+
+Connect the switch to the router:
+
+- Switch GigabitEthernet0/1 → Router GigabitEthernet0/0
+
+Wait until the PC-to-switch links turn green.
+
+### STEP 2: CREATE VLAN 10 AND VLAN 20
+
+Click Switch0 → CLI.
+
+Enter:
+
+```bash
+enable
+configure terminal
+vlan 10
+exit
+vlan 20
+exit
+```
+
+### STEP 3: ASSIGN PC0 AND PC1 TO VLAN 10
+
+Enter:
+
+```bash
+interface range fastEthernet 0/1-2
+switchport mode access
+switchport access vlan 10
+exit
+```
+
+Therefore:
+- Fa0/1 → VLAN 10
+- Fa0/2 → VLAN 10
+
+### STEP 4: ASSIGN PC2 AND PC3 TO VLAN 20
+
+Enter:
+
+```bash
+interface range fastEthernet 0/3-4
+switchport mode access
+switchport access vlan 20
+exit
+```
+
+Therefore:
+- Fa0/3 → VLAN 20
+- Fa0/4 → VLAN 20
+
+### STEP 5: VERIFY VLAN CONFIGURATION
+
+Enter:
+
+```bash
+end
+show vlan brief
+```
+
+Expected output:
+
+```text
+VLAN 10    active    Fa0/1, Fa0/2
+VLAN 20    active    Fa0/3, Fa0/4
+```
+
+### STEP 6: CONFIGURE THE SWITCH-TO-ROUTER PORT AS A TRUNK
+
+Enter:
+
+```bash
+configure terminal
+interface gigabitEthernet 0/1
+switchport mode trunk
+exit
+end
+```
+
+Verify using:
+
+```bash
+show interfaces trunk
+```
+
+### STEP 7: ENABLE THE ROUTER INTERFACE
+
+Click Router0 → CLI.
+
+If prompted:
+
+```text
+Would you like to enter the initial configuration dialog? [yes/no]:
+```
+
+Enter:
+
+```bash
+no
+```
+
+Then enter:
+
+```bash
+enable
+configure terminal
+interface gigabitEthernet 0/0
+no shutdown
+```
+
+### STEP 8: CONFIGURE VLAN 10 ROUTER SUBINTERFACE
+
+Enter:
+
+```bash
+exit
+interface gigabitEthernet 0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+```
+
+### STEP 9: CONFIGURE VLAN 20 ROUTER SUBINTERFACE
+
+Enter:
+
+```bash
+exit
+interface gigabitEthernet 0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+```
+
+The router now has:
+- G0/0.10 → VLAN 10 → 192.168.10.1
+- G0/0.20 → VLAN 20 → 192.168.20.1
+
+### STEP 10: CONFIGURE PC0
+
+Open PC0 → Desktop → IP Configuration.
+
+Enter:
+
+- IP Address: 192.168.10.2
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 192.168.10.1
+
+### STEP 11: CONFIGURE PC1
+
+Open PC1 → Desktop → IP Configuration.
+
+Enter:
+
+- IP Address: 192.168.10.3
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 192.168.10.1
+
+### STEP 12: CONFIGURE PC2
+
+Open PC2 → Desktop → IP Configuration.
+
+Enter:
+
+- IP Address: 192.168.20.2
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 192.168.20.1
+
+### STEP 13: CONFIGURE PC3
+
+Open PC3 → Desktop → IP Configuration.
+
+Enter:
+
+- IP Address: 192.168.20.3
+- Subnet Mask: 255.255.255.0
+- Default Gateway: 192.168.20.1
+
+### STEP 14: TEST COMMUNICATION WITHIN VLAN 10
+
+Open PC0 → Desktop → Command Prompt.
+
+Enter:
+
+```bash
+ping 192.168.10.3
+```
+
+This tests PC0 → PC1.
+
+Expected Result:
+- Sent = 4
+- Received = 4
+- Lost = 0
+- 0% packet loss
+
+Communication within VLAN 10 is successful.
+
+### STEP 15: TEST INTER-VLAN COMMUNICATION
+
+From PC0 Command Prompt, enter:
+
+```bash
+ping 192.168.20.2
+```
+
+This tests PC0 (VLAN 10) → PC2 (VLAN 20).
+
+Expected Result:
+Communication between VLAN 10 and VLAN 20 is successful.
+
+The first ping may time out while address information is being learned. Repeat the ping to verify successful communication.
+
+### STEP 16: RUN THE SIMULATION
+
+1. Switch from Realtime to Simulation mode.
+2. Click Reset Simulation if required.
+3. Select Add Simple PDU (envelope icon).
+4. Click PC0 as the source.
+5. Click PC2 as the destination.
+6. Use Capture/Forward to observe the packet.
+
+Expected packet path:
+
+PC0 → Switch0 → Router0 → Switch0 → PC2
+
+The PDU status should show:
+- Source: PC0
+- Destination: PC2
+- Type: ICMP
+- Last Status: Successful
+
+### RESULT
+
+Successfully created VLAN 10 and VLAN 20 and established communication between them using Router-on-a-Stick configuration. Verified communication using ping and Simulation mode.
